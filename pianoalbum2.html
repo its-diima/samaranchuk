@@ -1,91 +1,44 @@
-<htlml>
-<!-- wp:columns -->
-<div class="wp-block-columns"><!-- wp:column {"width":"100%"} -->
-<div class="wp-block-column" style="flex-basis:100%"><!-- wp:paragraph -->
-<p>STREAMING PLATFORMS</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons {"layout":{"type":"flex","verticalAlignment":"top"}} -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-fill","style":{"typography":{"textAlign":"center"}}} -->
-<div class="wp-block-button is-style-fill"><a class="wp-block-button__link has-text-align-center wp-element-button" href="https://open.spotify.com/intl-es/album/0rCOZGUB27JpfqNvaQTzE2">SPOTIFY</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://music.apple.com/es/album/piano-album-ii/1890005143">APPLE MUSIC</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://music.youtube.com/playlist?list=OLAK5uy_m5CUyJWXd3EqkFq7cu0fZMMi9p1is7D8U&amp;si=GraDPIJSDk_XF1uZ">YOUTUBE MUSIC</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://tidal.com/album/512344329">TIDAL</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://music.amazon.de/albums/B0GVPXZ9T5">AMAZON MUSIC</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.deezer.com/en/album/952686061">DEEZER</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.pandora.com/restricted">PANDORA (link not available due to local region restrictions)</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:paragraph -->
-<p>CONTENT</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>COMPOSITION</strong></td><td><em>NAME</em></td></tr><tr><td><strong>11</strong></td><td><em>Oasis</em></td></tr><tr><td><strong>13 </strong>(2024 Remaster)</td><td><em>Сни</em></td></tr><tr><td><strong>34</strong></td><td><em>Живий</em></td></tr><tr><td><strong>40M13 </strong>(2021 Demo)</td><td><em>Фрази про любов</em></td></tr><tr><td><strong>48</strong></td><td><em>Мрія</em></td></tr><tr><td><strong>51</strong> (2026 Remake)</td><td><em>Нова сторінка</em></td></tr><tr><td><strong>58</strong></td><td><em>Є майбутнє</em></td></tr><tr><td><strong>60B</strong></td><td><em>Ми тепер попіль</em></td></tr></tbody></table></figure>
-<!-- /wp:table -->
-</htlml>
+<html>
+<!-- wp:html -->
+<div class="piano-hub">
+<style>
+.piano-hub{max-width:36rem;margin:2rem auto;background:#14213d;color:#f4f1ea;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);font-family:system-ui,sans-serif}
+.piano-hub .keys{height:54px;background:
+ repeating-linear-gradient(90deg,transparent 0 20px,#0b0f1c 20px 36px,transparent 36px 48px,#0b0f1c 48px 64px,transparent 64px 112px,#0b0f1c 112px 128px,transparent 128px 140px,#0b0f1c 140px 156px,transparent 156px 168px,#0b0f1c 168px 184px,transparent 184px 196px) top/100% 34px no-repeat,
+ repeating-linear-gradient(90deg,#f4f1ea 0 27px,#8d8a85 27px 28px)}
+.piano-hub .body{padding:2rem 1.5rem}
+.piano-hub h2{margin:0 0 1rem;color:inherit;font:italic 400 1.8rem Georgia,serif;text-align:center}
+.piano-hub nav{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem}
+.piano-hub nav a{display:flex;justify-content:space-between;padding:.9rem 1.3rem;border:1px solid #d9b75f;border-radius:999px;color:#f4f1ea;text-decoration:none;transition:background .2s,color .2s}
+.piano-hub nav a:hover,.piano-hub nav a:focus-visible{background:#d9b75f;color:#14213d}
+.piano-hub ol{list-style:none;margin:0;padding:0}
+.piano-hub li{display:flex;align-items:baseline;gap:1rem;margin:0;padding:.8rem .25rem;border-top:1px solid rgba(244,241,234,.18)}
+.piano-hub li span{flex:0 0 7rem;color:#d9b75f;font-size:.9rem;font-variant-numeric:tabular-nums}
+.piano-hub li em{font:italic 1.2rem Georgia,serif}
+</style>
+<div class="keys" aria-hidden="true"></div>
+<div class="body">
+<h2>Streaming platforms</h2>
+<nav>
+<a href="https://open.spotify.com/intl-es/album/0rCOZGUB27JpfqNvaQTzE2">Spotify <b aria-hidden="true">▶</b></a>
+<a href="https://music.apple.com/es/album/piano-album-ii/1890005143">Apple Music <b aria-hidden="true">▶</b></a>
+<a href="https://music.youtube.com/playlist?list=OLAK5uy_m5CUyJWXd3EqkFq7cu0fZMMi9p1is7D8U&amp;si=GraDPIJSDk_XF1uZ">YouTube Music <b aria-hidden="true">▶</b></a>
+<a href="https://tidal.com/album/512344329">Tidal <b aria-hidden="true">▶</b></a>
+<a href="https://music.amazon.de/albums/B0GVPXZ9T5">Amazon Music <b aria-hidden="true">▶</b></a>
+<a href="https://www.deezer.com/en/album/952686061">Deezer <b aria-hidden="true">▶</b></a>
+</nav>
+<h2>Content</h2>
+<ol>
+<li><span>11</span><em>Oasis</em></li>
+<li><span>13 (2024 Remaster)</span><em>Сни</em></li>
+<li><span>34</span><em>Живий</em></li>
+<li><span>40M13 (2021 Demo)</span><em>Фрази про любов</em></li>
+<li><span>48</span><em>Мрія</em></li>
+<li><span>51 (2026 Remake)</span><em>Нова сторінка</em></li>
+<li><span>58</span><em>Є майбутнє</em></li>
+<li><span>60B</span><em>Ми тепер попіль</em></li>
+</ol>
+</div>
+</div>
+<!-- /wp:html -->
+</html>
