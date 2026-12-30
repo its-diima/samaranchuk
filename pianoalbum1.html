@@ -1,47 +1,41 @@
 <html>
-  <!-- wp:paragraph -->
-<p>STREAMING PLATFORMS</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://open.spotify.com/intl-es/album/59mOYU8LgykABcNF8UPPWs?si=4WmiWzKwTsuMr1Mi5E80Jg">SPOTIFY</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://music.apple.com/md/album/piano-album-i/1875374206">APPLE MUSIC</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://music.youtube.com/playlist?list=OLAK5uy_kELaPeg06d1wp8XBpA__9NVM633l9wrxU&amp;si=_2lClg38NqWR9PwI">YOUTUBE MUSIC</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:separator -->
-<hr class="wp-block-separator has-alpha-channel-opacity" />
-<!-- /wp:separator -->
-
-<!-- wp:paragraph -->
-<p>CONTENT</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>COMPOSITION</strong></td><td><em>NAME</em></td></tr><tr><td><strong>6</strong></td><td><em>Life is beautiful</em></td></tr><tr><td><strong>38</strong></td><td><em>One more chance</em></td></tr><tr><td><strong>39B</strong></td><td><em>Страх</em></td></tr><tr><td><strong>39 Intro</strong></td><td><em>Intro</em></td></tr><tr><td><strong>46</strong></td><td><em>Chaos</em></td></tr><tr><td><strong>53</strong></td><td><em>Кохаємо як діти</em></td></tr><tr><td><strong>54</strong></td><td><em>Ехо з минулого</em></td></tr><tr><td><strong>59</strong></td><td><em>Хороша сторона речей</em></td></tr></tbody></table></figure>
-<!-- /wp:table -->
+<!-- wp:html -->
+<div class="piano-hub">
+<style>
+.piano-hub{max-width:36rem;margin:2rem auto;background:#14213d;color:#f4f1ea;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);font-family:system-ui,sans-serif}
+.piano-hub .keys{height:54px;background:
+ repeating-linear-gradient(90deg,transparent 0 20px,#0b0f1c 20px 36px,transparent 36px 48px,#0b0f1c 48px 64px,transparent 64px 112px,#0b0f1c 112px 128px,transparent 128px 140px,#0b0f1c 140px 156px,transparent 156px 168px,#0b0f1c 168px 184px,transparent 184px 196px) top/100% 34px no-repeat,
+ repeating-linear-gradient(90deg,#f4f1ea 0 27px,#8d8a85 27px 28px)}
+.piano-hub .body{padding:2rem 1.5rem}
+.piano-hub h2{margin:0 0 1rem;color:inherit;font:italic 400 1.8rem Georgia,serif;text-align:center}
+.piano-hub nav{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem}
+.piano-hub nav a{display:flex;justify-content:space-between;padding:.9rem 1.3rem;border:1px solid #d9b75f;border-radius:999px;color:#f4f1ea;text-decoration:none;transition:background .2s,color .2s}
+.piano-hub nav a:hover,.piano-hub nav a:focus-visible{background:#d9b75f;color:#14213d}
+.piano-hub ol{list-style:none;margin:0;padding:0}
+.piano-hub li{display:flex;align-items:baseline;gap:1rem;margin:0;padding:.8rem .25rem;border-top:1px solid rgba(244,241,234,.18)}
+.piano-hub li span{flex:0 0 5.5rem;color:#d9b75f;font-size:.9rem;font-variant-numeric:tabular-nums}
+.piano-hub li em{font:italic 1.2rem Georgia,serif}
+</style>
+<div class="keys" aria-hidden="true"></div>
+<div class="body">
+<h2>Streaming platforms</h2>
+<nav>
+<a href="https://open.spotify.com/intl-es/album/59mOYU8LgykABcNF8UPPWs?si=4WmiWzKwTsuMr1Mi5E80Jg">Spotify <b aria-hidden="true">▶</b></a>
+<a href="https://music.apple.com/md/album/piano-album-i/1875374206">Apple Music <b aria-hidden="true">▶</b></a>
+<a href="https://music.youtube.com/playlist?list=OLAK5uy_kELaPeg06d1wp8XBpA__9NVM633l9wrxU&amp;si=_2lClg38NqWR9PwI">YouTube Music <b aria-hidden="true">▶</b></a>
+</nav>
+<h2>Content</h2>
+<ol>
+<li><span>6</span><em>Life is beautiful</em></li>
+<li><span>38</span><em>One more chance</em></li>
+<li><span>39B</span><em>Страх</em></li>
+<li><span>39 Intro</span><em>Intro</em></li>
+<li><span>46</span><em>Chaos</em></li>
+<li><span>53</span><em>Кохаємо як діти</em></li>
+<li><span>54</span><em>Ехо з минулого</em></li>
+<li><span>59</span><em>Хороша сторона речей</em></li>
+</ol>
+</div>
+</div>
+<!-- /wp:html -->
 </html>
