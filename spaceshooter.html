@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lluvia de Misiles</title>
+<meta name="claude:search" content="Juego arcade de naves en pixel art. Se pilota una nave con el dedo o el teclado, se esquivan misiles enemigos y se disparan los propios. Estilo matamarcianos clásico.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#070b24;--ink:#e8f6ff;--cian:#3ce0d0;--rosa:#ff4f8b}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:9px/1.8 "Press Start 2P",monospace;text-align:center;user-select:none}
+h1{font-size:15px;color:var(--cian);text-shadow:3px 3px 0 var(--rosa);margin:14px 8px}
+canvas{width:min(94vw,400px,56vh);image-rendering:pixelated;border:3px solid var(--cian);touch-action:none}
+button{font:inherit;background:var(--rosa);color:#070b24;border:0;padding:11px 14px;margin:8px 4px;cursor:pointer}
+p{margin:4px 10px}
+</style>
+</head>
+<body>
+<h1>Lluvia de Misiles</h1>
+<canvas id="c" width="192" height="256" aria-label="Juego de naves"></canvas>
+<div><button id="s">Jugar</button><button id="m">Sonido: sí</button></div>
+<p>Arrastra el dedo para pilotar; dispara solo mientras tocas.<br>Teclado: flechas y espacio.</p>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=i=>document.getElementById(i);
+let on=false,fin=false,nave={x:96,y:220},balas=[],enem=[],mis=[],chis=[],t=0,pts=0,vidas=3,inv=0,cad=0,dedo=null,son=true,ac,rec=0;
+const k={},estrellas=Array.from({length:60},(_,i)=>({x:(i*83)%192,y:(i*157)%256,v:.3+(i%3)*.5}));
+try{rec=+localStorage.getItem('lm')||0}catch(e){}
+function beep(f,d,tipo='square'){
+  if(!ac||!son)return;
+  const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;
+  o.frequency.exponentialRampToValueAtTime(f/3,ac.currentTime+d);g.gain.value=.04;
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+}
+function r(c,a,b,w,h){x.fillStyle=c;x.fillRect(a|0,b|0,w,h)}
+function spr(filas,a,b,col){filas.forEach((f,j)=>[...f].forEach((p,i)=>{if(p!='.')r(col[p],a-f.length+i*2,b-filas.length+j*2,2,2)}))}
+const NAVE=['....w....','...www...','...wcw...','.r.wcw.r.','.r.www.r.','.wwwwwww.','wwwrwrwww','ww.o.o.ww'];
+const MALO=['g.......g','.g.ggg.g.','..ggggg..','.gkgggkg.','ggggggggg','g.g.g.g.g','g..g.g..g'];
+const COL={w:'#e8f6ff',c:'#3ce0d0',r:'#ff4f8b',o:'#feae34',g:'#8ee05a',k:'#070b24'};
+function boom(a,b,n){for(let i=0;i<n;i++)chis.push({x:a,y:b,dx:Math.random()*4-2,dy:Math.random()*4-2,v:20+Math.random()*15});beep(110,.25,'sawtooth')}
+function empezar(){
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();
+  nave={x:96,y:220};balas=[];enem=[];mis=[];chis=[];t=pts=cad=0;vidas=3;inv=60;on=true;fin=false;
+}
+function herido(){
+  if(inv)return;
+  vidas--;inv=90;boom(nave.x,nave.y,30);
+  if(vidas<=0){on=false;fin=true;rec=Math.max(rec,pts);try{localStorage.setItem('lm',rec)}catch(e){}}
+}
+function update(){
+  t++;if(inv)inv--;if(cad)cad--;
+  if(dedo){nave.x+=Math.max(-4,Math.min(4,dedo.x-nave.x));nave.y+=Math.max(-4,Math.min(4,dedo.y-nave.y))}
+  nave.x+=((k.ArrowRight||0)-(k.ArrowLeft||0))*2.8;nave.y+=((k.ArrowDown||0)-(k.ArrowUp||0))*2.8;
+  nave.x=Math.max(10,Math.min(182,nave.x));nave.y=Math.max(30,Math.min(244,nave.y));
+  if((dedo||k[' '])&&!cad){balas.push({x:nave.x,y:nave.y-10});cad=11;beep(900,.07)}
+  const nivel=1+(pts/1000|0);
+  if(t%Math.max(20,70-nivel*7)==0)enem.push({x:16+Math.random()*160,y:-10,f:Math.random()*6,d:40+Math.random()*60});
+  for(const e of enem){
+    e.y+=.6+nivel*.08;e.x+=Math.sin(t/25+e.f);
+    if(--e.d<0&&e.y<170){
+      e.d=Math.max(50,120-nivel*8);
+      const dx=nave.x-e.x,dy=nave.y-e.y,m=Math.hypot(dx,dy)||1,v=1.3+nivel*.12;
+      mis.push({x:e.x,y:e.y+6,dx:dx/m*v,dy:dy/m*v});beep(260,.15,'triangle');
+    }
+    if(Math.abs(e.x-nave.x)<13&&Math.abs(e.y-nave.y)<12){e.fuera=1;boom(e.x,e.y,14);herido()}
+  }
+  for(const m of mis){
+    m.x+=m.dx;m.y+=m.dy;
+    if(Math.abs(m.x-nave.x)<6&&Math.abs(m.y-nave.y)<8){m.fuera=1;herido()}
+  }
+  for(const b of balas){
+    b.y-=5;
+    for(const e of enem)if(!b.fuera&&!e.fuera&&Math.abs(b.x-e.x)<10&&Math.abs(b.y-e.y)<9){b.fuera=e.fuera=1;pts+=100;boom(e.x,e.y,16)}
+    for(const m of mis)if(!b.fuera&&!m.fuera&&Math.abs(b.x-m.x)<5&&Math.abs(b.y-m.y)<7){b.fuera=m.fuera=1;pts+=50;boom(m.x,m.y,8)}
+  }
+  balas=balas.filter(b=>!b.fuera&&b.y>-8);
+  enem=enem.filter(e=>!e.fuera&&e.y<270);
+  mis=mis.filter(m=>!m.fuera&&m.y>-10&&m.y<266&&m.x>-10&&m.x<202);
+}
+function txt(s,a,b,c,z=8){x.font=z+'px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle=c;x.fillText(s,a,b)}
+function draw(){
+  r('#070b24',0,0,192,256);
+  for(const s of estrellas){s.y=(s.y+s.v)%256;r(s.v>1?'#e8f6ff':'#5a6a9a',s.x,s.y,1,s.v>1?2:1)}
+  r('#2a1f55',130,50,28,20);r('#2a1f55',134,46,20,28);r('#4a3a80',136,52,8,6);
+  for(const b of balas){r('#3ce0d0',b.x-1,b.y-4,2,7)}
+  for(const e of enem)spr(MALO,e.x,e.y,COL);
+  for(const m of mis){
+    x.save();x.translate(m.x,m.y);x.rotate(Math.atan2(m.dy,m.dx));
+    r('#ff4f8b',-4,-2,9,4);r('#e8f6ff',5,-1,2,2);r(t&4?'#feae34':'#fee761',-9,-1,5,2);x.restore();
+  }
+  if((on&&!(inv&4)))spr(NAVE,nave.x,nave.y,COL);
+  for(const c of chis){c.x+=c.dx;c.y+=c.dy;c.v--;r(c.v>15?'#fee761':'#ff4f8b',c.x,c.y,2,2)}
+  chis=chis.filter(c=>c.v>0);
+  txt('PTS '+pts,44,12,'#e8f6ff',7);if(on)txt('♥'.repeat(vidas),166,12,'#ff4f8b');
+  if(!on){
+    txt(fin?'FIN DE PARTIDA':'PULSA JUGAR',96,120,'#3ce0d0');
+    txt('RÉCORD '+rec,96,140,'#feae34',7);
+  }
+}
+let last=0,ac_=0;
+function loop(n){ac_+=Math.min(100,n-last);last=n;while(ac_>=16.6){if(on)update();ac_-=16.6}draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function mover(e){const b=cv.getBoundingClientRect();dedo={x:(e.clientX-b.left)*192/b.width,y:(e.clientY-b.top)*256/b.height-28}}
+cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);ac&&ac.resume&&ac.resume();mover(e)};
+cv.onpointermove=e=>{if(dedo)mover(e)};
+cv.onpointerup=cv.onpointercancel=()=>dedo=null;
+addEventListener('keydown',e=>{if(e.key==' '||e.key.startsWith('Arrow')){k[e.key]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{k[e.key]=0});
+$('s').onclick=e=>{empezar();e.target.blur()};
+$('m').onclick=e=>{son=!son;e.target.textContent='Sonido: '+(son?'sí':'no');e.target.blur()};
+</script>
+</body>
+</html>
